@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Outlet, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -61,9 +61,12 @@ describe('CatalogPage', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: /Trámite B/ }))
 
-    expect(screen.getByText('Una descripción llana')).toBeVisible()
-    expect(screen.getByText('Ser regular')).toBeVisible()
-    expect(screen.getByText('Hasta 30 días antes')).toBeVisible()
+    // What it says rises in on the next frames (Reveal), so it waits for it.
+    await waitFor(() => {
+      expect(screen.getByText('Una descripción llana')).toBeVisible()
+      expect(screen.getByText('Ser regular')).toBeVisible()
+      expect(screen.getByText('Hasta 30 días antes')).toBeVisible()
+    })
   })
 
   it('does not show the fields, documents, formats or sizes the form asks for', async () => {
