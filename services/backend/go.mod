@@ -9,7 +9,7 @@ require (
 	github.com/cucumber/godog v0.16.0
 	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/jackc/pgx/v5 v5.13.0
-	github.com/oapi-codegen/runtime v1.9.0
+	github.com/oapi-codegen/runtime v1.9.1
 	golang.org/x/oauth2 v0.38.0
 	golang.org/x/text v0.44.0
 )
